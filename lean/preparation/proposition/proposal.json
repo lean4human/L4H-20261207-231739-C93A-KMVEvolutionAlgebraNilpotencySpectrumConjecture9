@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every infinite field $K$ and integers $n\\ge 0$ and $k\\ge 1$, there exists an $n$-dimensional nilpotent evolution $K$-algebra of ordinary nilpotency index $k+1$ if and only if at least one of the following holds.",
+      "id": "universal-equivalence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] [Infinite K] (n k : ℤ), 0 ≤ n → 1 ≤ k →\n    (NilpotencySpectrum.indexExists K n.toNat k.toNat ↔ NilpotencySpectrum.predicted n k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An evolution $K$-algebra is a $K$-vector space with a $K$-bilinear product and a natural basis $(e_i)$ satisfying $e_i e_j=0$ for distinct indices. This condition makes the product commutative. The ordinary lower powers are",
+      "id": "natural-basis",
+      "lean_fragment": "def NilpotencySpectrum.IsEvolutionAlgebra {K V : Type*} [Field K] [AddCommGroup V] [Module K V]\n    (μ : V →ₗ[K] V →ₗ[K] V) : Prop :=\n  (∀ x y, μ x y = μ y x) ∧\n    ∃ (ι : Type) (b : Module.Basis ι K V), ∀ i j, i ≠ j → μ (b i) (b j) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $UV$ is the $K$-linear span of all $uv$ with $u\\in U$ and $v\\in V$.",
+      "id": "subspace-product",
+      "lean_fragment": "def NilpotencySpectrum.productSpace {K V : Type*} [Field K] [AddCommGroup V] [Module K V]\n    (μ : V →ₗ[K] V →ₗ[K] V) (U W : Submodule K V) : Submodule K V :=\n  Submodule.span K {z | ∃ x ∈ U, ∃ y ∈ W, μ x y = z}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA^1=A,\\qquad A^m=\\sum_{i=1}^{m-1} A^i A^{m-i}\\quad(m\\ge 2),\n$$\nwhere $UV$ is the $K$-linear span of all $uv$ with $u\\in U$ and $v\\in V$. The sum is a sum of subspaces over all positive splits of $m$. Ordinary nilpotency index $k+1$ means $A^{k+1}=\\{0\\}$ and $A^k\\ne\\{0\\}$. The bound $n-1$ is computed in the integers, including at $n=0$.",
+      "id": "ordinary-lower-powers",
+      "lean_fragment": "def NilpotencySpectrum.ordinaryPower {K V : Type*} [Field K] [AddCommGroup V] [Module K V]\n    (μ : V →ₗ[K] V →ₗ[K] V) : ℕ → Submodule K V\n  | 0 => ⊥\n  | 1 => ⊤\n  | n + 2 => ⨆ i : Fin (n + 1), NilpotencySpectrum.productSpace μ\n      (NilpotencySpectrum.ordinaryPower μ (i.val + 1)) (NilpotencySpectrum.ordinaryPower μ (n + 1 - i.val))\ntermination_by n => n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Ordinary nilpotency index $k+1$ means $A^{k+1}=\\{0\\}$ and $A^k\\ne\\{0\\}$.",
+      "id": "existence-and-index",
+      "lean_fragment": "def NilpotencySpectrum.indexExists (K : Type) [Field K] (n k : ℕ) : Prop :=\n  ∃ (V : Type) (_ : AddCommGroup V) (_ : Module K V) (_ : FiniteDimensional K V)\n    (μ : V →ₗ[K] V →ₗ[K] V),\n    Module.finrank K V = n ∧ NilpotencySpectrum.IsEvolutionAlgebra μ ∧\n      NilpotencySpectrum.ordinaryPower μ (k + 1) = ⊥ ∧ NilpotencySpectrum.ordinaryPower μ k ≠ ⊥",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. There is an integer $a$ with $0\\le a\\le n-1$ and $k=2^a$.",
+      "id": "power-of-two",
+      "lean_fragment": "def NilpotencySpectrum.predicted (n k : ℤ) : Prop :=\n  (∃ a : ℕ, k = 2 ^ a ∧ (a : ℤ) ≤ n - 1) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. The binary expansion of $k$ has at least two nonzero digits and $\\lfloor\\log_2 k\\rfloor+s_2(k)\\le n-1$, where $s_2(k)$ counts the nonzero binary digits of $k$.",
+      "id": "binary-digit-bound",
+      "lean_fragment": "  (2 ≤ ((Nat.digits 2 k.toNat).count 1) ∧\n    (Nat.log 2 k.toNat : ℤ) + ((Nat.digits 2 k.toNat).count 1 : ℤ) ≤ n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6b2534715e1f4a6c04df6bfef1188f3331463d1d",
+  "reading": {
+    "en": {
+      "contribution": "This registration records the authors’ complete equivalence as a Lean proposition. It formalizes the natural basis, the ordinary subspace powers and the two binary alternatives with an integer dimension bound.",
+      "credit": "Ivan Kaygorodov, Cándido Martín González and Antonio Viruel pose Conjecture 9 in arXiv:2610.22248v1, §2.3, p. 29. The authors credit references [30, 35] for the maximal index and report their own computations for dimensions 3–6.",
+      "motivation": "The proposed formula relates the full range of ordinary nilpotency indices to the dimension and binary digits. Squaring doubles degree, and the ordinary lower powers contain mixed degrees. The source identifies cancellation as the difficulty in bounding those powers.",
+      "statement": "For every infinite field $K$ and integers $n\\ge 0$ and $k\\ge 1$, there exists an $n$-dimensional nilpotent evolution $K$-algebra of ordinary nilpotency index $k+1$ if and only if at least one of the following holds.\n\n1. There is an integer $a$ with $0\\le a\\le n-1$ and $k=2^a$.\n2. The binary expansion of $k$ has at least two nonzero digits and $\\lfloor\\log_2 k\\rfloor+s_2(k)\\le n-1$, where $s_2(k)$ counts the nonzero binary digits of $k$.\n\nAn evolution $K$-algebra is a $K$-vector space with a $K$-bilinear product and a natural basis $(e_i)$ satisfying $e_i e_j=0$ for distinct indices. This condition makes the product commutative. The ordinary lower powers are\n$$\nA^1=A,\\qquad A^m=\\sum_{i=1}^{m-1} A^i A^{m-i}\\quad(m\\ge 2),\n$$\nwhere $UV$ is the $K$-linear span of all $uv$ with $u\\in U$ and $v\\in V$. The sum is a sum of subspaces over all positive splits of $m$. Ordinary nilpotency index $k+1$ means $A^{k+1}=\\{0\\}$ and $A^k\\ne\\{0\\}$. The bound $n-1$ is computed in the integers, including at $n=0$.",
+      "title": "Kaygorodov, Martín González and Viruel’s Conjecture 9 on the Spectrum of Nilpotency Indices of Evolution Algebras"
+    },
+    "zh": {
+      "contribution": "本题把原文的完整双向等价登记为 Lean 命题，明确自然基、普通下幂的子空间和以及采用整数维数界的两项二进制判据。",
+      "credit": "Ivan Kaygorodov、Cándido Martín González 和 Antonio Viruel 在 arXiv:2610.22248v1 第 2.3 节第 29 页提出猜想 9。原文将最大指数归于参考文献 [30, 35]，并报告作者在维数 3 至 6 的计算。",
+      "motivation": "猜想用维数及幂零指数减一的二进制展开描述普通幂零指数谱。平方使次数翻倍，普通下幂也包含不同次数的乘积。原文指出，必要性的难点在于控制消去。",
+      "statement": "对每个无限域 $K$ 及满足 $n\\ge 0$、$k\\ge 1$ 的整数 $n,k$，存在一个 $n$ 维幂零演化 $K$-代数，其普通幂零指数为 $k+1$，当且仅当下列两个条件至少成立一个。\n\n1. 存在整数 $a$ 满足 $0\\le a\\le n-1$ 且 $k=2^a$。\n2. $k$ 的二进制展开至少有两个非零数位，且 $\\lfloor\\log_2 k\\rfloor+s_2(k)\\le n-1$，其中 $s_2(k)$ 是 $k$ 的二进制展开中非零数位的个数。\n\n演化 $K$-代数是配有 $K$-双线性乘法的 $K$-向量空间，且具有一组自然基 $(e_i)$，使得不同指标的基向量满足 $e_i e_j=0$。该条件蕴含乘法交换。普通下幂定义为\n$$\nA^1=A,\\qquad A^m=\\sum_{i=1}^{m-1} A^i A^{m-i}\\quad(m\\ge 2),\n$$\n其中 $UV$ 是所有 $uv$（$u\\in U$，$v\\in V$）的 $K$-线性张成。上述子空间和遍历 $m$ 的所有正整数拆分。普通幂零指数为 $k+1$ 意味着 $A^{k+1}=\\{0\\}$ 且 $A^k\\ne\\{0\\}$。界 $n-1$ 在整数中计算，包含 $n=0$ 的情形。",
+      "title": "Kaygorodov、Martín González 与 Viruel 关于演化代数幂零指数谱的猜想 9"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-231739-C93A-KMVEvolutionAlgebraNilpotencySpectrumConjecture9",
+  "review_scope": {
+    "boundary_cases": "Dimension zero forces every subspace to be zero, so the left side is false for k≥1 and both right alternatives fail against n−1=−1. At k=1 the first alternative is a=0 with n≥1, and zero multiplication on a nonzero n-dimensional space realizes index 2. Degree zero is a totalization that the guarded target and positive splits never consult.",
+    "correspondence": {
+      "conclusion": "For each permitted K, n and k, existence of an evolution algebra of ordinary nilpotency index k+1 is equivalent to the disjunction of the power-of-two test and the at-least-two-nonzero-bits test.",
+      "correspondence": "The frozen manuscript and Target.lean preserve the full equivalence and both binary tests. The natural-basis definition, the Span and iSup construction of all lower powers, and the consecutive subspace conditions preserve the original category and index.",
+      "definitions": "§1.1, p. 3. A $\\Bbbk$-algebra $A$ is called an evolution algebra if it admits a basis $B=\\{e_{i}\\}_{i\\in\\Lambda}$, called a natural basis, such that $e_{i}e_{j}=0$ whenever $i\\neq j$. Evolution algebras are commutative, and in general they are neither associative nor power-associative. “Unless stated otherwise, algebras are finite-dimensional.” The lower powers are $A^{1}=A$, $A^{k}=\\sum_{i+j=k}A^{i}A^{j}$, and $A$ is nilpotent of index $k$ if $A^{k}=0\\neq A^{k-1}$. A product of subspaces is the linear span of their pairwise products. The indexed supremum in Lean is the subspace sum.",
+      "hypotheses": "K is an arbitrary infinite field. The dimension n is a finite vector-space dimension. The binary expansion, logarithm and consecutive positive powers give k ≥ 1. The existence assertion uses bilinear multiplication and a natural basis.",
+      "reviewer": "site-review-nksUh7M-LYG6V5u-0S9gtBEa2MjIpksQTFTzvCU3TN4",
+      "scope": "The title and source locate exactly Conjecture 9 in this version. The status paragraph credits [30, 35] for the maximum, reports computations in dimensions 3–6, and expressly leaves control of cancellations in the only-if direction open. The registration records the conjecture as originally posed.",
+      "source_statement": "arXiv:2610.22248v1, §2.3, p. 29, Conjecture 9 (Spectrum of nilpotency indices). Let $\\Bbbk$ be an infinite field. An $n$-dimensional nilpotent evolution $\\Bbbk$-algebra of nilpotency index $k+1$ exists if and only if either $k=2^{a}$ with $0\\leq a\\leq n-1$, or $k$ has at least two non-zero binary digits and $\\lfloor\\log_{2}k\\rfloor+s_{2}(k)\\leq n-1$, where $s_{2}(k)$ is the number of non-zero binary digits of $k$."
+    },
+    "dependencies": "The target imports Mathlib for fields, bases, finite-dimensional modules, subspace span and supremum, and natural binary digits and logarithms. Target.lean consists of definitions and has no dependence on a TrureTuring result.",
+    "domains": "Field and Infinite give the paper’s field quantification in any characteristic. The existential algebra carrier is a finite-dimensional K-module. Integer n and k have guards making their natural conversions exact, a is natural, and both n−1 bounds are computed in ℤ. The outer equivalence fixes the common parameters of both sides.",
+    "nonvacuity": "Every infinite field has the one-dimensional evolution algebra with zero multiplication. Its first lower power is the nonzero whole space and the second is zero, giving n=1 and k=1. The second arithmetic branch is meaningful already at n=4, k=3, where the bound is 1+2≤3.",
+    "preparer": "site-publication-6b2534715e1f4a6c04df6bfef1188f3331463d1d",
+    "reviewer": "site-review-nksUh7M-LYG6V5u-0S9gtBEa2MjIpksQTFTzvCU3TN4",
+    "source_sha256": "e4a176e498802ae4c3677657112330b6673d745d493ce693a51d5e2f91860214",
+    "target_digest": "ba5a6d53cd200090f82eb257e6ee230e658ef4dfc353d030c36401ffc49a63fa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan Kaygorodov",
+      "Cándido Martín González",
+      "Antonio Viruel"
+    ],
+    "locator": "arXiv:2610.22248v1, §2.3, p. 29, Conjecture 9 (Spectrum of nilpotency indices), with the natural basis and lower-power definitions in §1.1, p. 3.",
+    "path": "README.md",
+    "prior_credit": "The survey credits its references [30] (Camacho, Gómez, Omirov and Turdibaev) and [35] (Casas, Ladra, Omirov and Rozikov) for the maximum nilpotency index. The survey authors propose the full spectrum and report their computations in dimensions 3–6.",
+    "revision": "6b2534715e1f4a6c04df6bfef1188f3331463d1d",
+    "sha256": "e4a176e498802ae4c3677657112330b6673d745d493ce693a51d5e2f91860214"
+  },
+  "source_digest": "e4a176e498802ae4c3677657112330b6673d745d493ce693a51d5e2f91860214",
+  "sources": {
+    "README.md": {
+      "sha256": "e4a176e498802ae4c3677657112330b6673d745d493ce693a51d5e2f91860214"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A bilinear multiplication with a natural basis. -/\ndef NilpotencySpectrum.IsEvolutionAlgebra {K V : Type*} [Field K] [AddCommGroup V] [Module K V]\n    (μ : V →ₗ[K] V →ₗ[K] V) : Prop :=\n  (∀ x y, μ x y = μ y x) ∧\n    ∃ (ι : Type) (b : Module.Basis ι K V), ∀ i j, i ≠ j → μ (b i) (b j) = 0\n\n/-- The linear span of pairwise products from two subspaces. -/\ndef NilpotencySpectrum.productSpace {K V : Type*} [Field K] [AddCommGroup V] [Module K V]\n    (μ : V →ₗ[K] V →ₗ[K] V) (U W : Submodule K V) : Submodule K V :=\n  Submodule.span K {z | ∃ x ∈ U, ∃ y ∈ W, μ x y = z}\n\n/-- The positive lower powers, with all ordered positive splits of the degree.\nThe unused degree zero is set to the zero subspace. -/\ndef NilpotencySpectrum.ordinaryPower {K V : Type*} [Field K] [AddCommGroup V] [Module K V]\n    (μ : V →ₗ[K] V →ₗ[K] V) : ℕ → Submodule K V\n  | 0 => ⊥\n  | 1 => ⊤\n  | n + 2 => ⨆ i : Fin (n + 1), NilpotencySpectrum.productSpace μ\n      (NilpotencySpectrum.ordinaryPower μ (i.val + 1)) (NilpotencySpectrum.ordinaryPower μ (n + 1 - i.val))\ntermination_by n => n\n\n/-- An evolution algebra of dimension n and ordinary nilpotency index k + 1. -/\ndef NilpotencySpectrum.indexExists (K : Type) [Field K] (n k : ℕ) : Prop :=\n  ∃ (V : Type) (_ : AddCommGroup V) (_ : Module K V) (_ : FiniteDimensional K V)\n    (μ : V →ₗ[K] V →ₗ[K] V),\n    Module.finrank K V = n ∧ NilpotencySpectrum.IsEvolutionAlgebra μ ∧\n      NilpotencySpectrum.ordinaryPower μ (k + 1) = ⊥ ∧ NilpotencySpectrum.ordinaryPower μ k ≠ ⊥\n\n/-- The two binary alternatives, with n - 1 computed in the integers. -/\ndef NilpotencySpectrum.predicted (n k : ℤ) : Prop :=\n  (∃ a : ℕ, k = 2 ^ a ∧ (a : ℤ) ≤ n - 1) ∨\n  (2 ≤ ((Nat.digits 2 k.toNat).count 1) ∧\n    (Nat.log 2 k.toNat : ℤ) + ((Nat.digits 2 k.toNat).count 1 : ℤ) ≤ n - 1)\n\n/-- arXiv:2610.22248v1, §2.3, Conjecture 9 (Spectrum of nilpotency indices). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] [Infinite K] (n k : ℤ), 0 ≤ n → 1 ≤ k →\n    (NilpotencySpectrum.indexExists K n.toNat k.toNat ↔ NilpotencySpectrum.predicted n k)\n",
+    "state": "preparing",
+    "target_digest": "ba5a6d53cd200090f82eb257e6ee230e658ef4dfc353d030c36401ffc49a63fa"
+  },
+  "target_id": "proposition"
+}

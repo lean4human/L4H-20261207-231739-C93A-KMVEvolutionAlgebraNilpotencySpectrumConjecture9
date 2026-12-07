@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guards permit n=0 and k=1, exclude k=0, and impose no restriction on characteristic.",
+      "clause": "universal-equivalence",
+      "conclusion": "The Lean ↔ retains both the existence-to-binary and binary-to-existence implications in the paper.",
+      "definitions": "indexExists and predicted are evaluated at parameters supplied by the same universal quantifiers.",
+      "dependencies": "The required structures are from Mathlib. The two predicates are defined in this same file.",
+      "hypotheses": "Field K and Infinite K express the paper’s first sentence. Guard 0 ≤ n follows from dimension, and guard 1 ≤ k gives the positive binary and lower-power domain.",
+      "nonvacuity": "For any infinite K, k=1 and n=1 satisfy both sides via the zero product on K.",
+      "quantifiers": "The field K and both integers are universal. The candidate vector space and product are existential only within indexExists on the left of the iff.",
+      "scope_and_credit": "This is the full §2.3 Conjecture 9 of Kaygorodov, Martín González and Viruel, arXiv:2610.22248v1, p. 29.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty basis is permitted in dimension zero. Zero squares and nonzero annihilators are allowed at all dimensions.",
+      "clause": "natural-basis",
+      "conclusion": "The stated evolution-algebra condition is equivalent to the source definition, including its stated commutativity.",
+      "definitions": "The product is a curried K-bilinear map. Expanding two vectors in the basis leaves terms xᵢyᵢ μ(eᵢ,eᵢ), so commutativity is a consequence of the natural-basis condition.",
+      "dependencies": "Module.Basis and linear maps are Mathlib structures.",
+      "hypotheses": "The hypotheses specify the underlying vector space and field. Basis-square values are unrestricted.",
+      "nonvacuity": "The standard basis of K with all products zero satisfies the condition.",
+      "quantifiers": "There exists a module basis, and the cross-product condition quantifies over every pair of distinct basis indices.",
+      "scope_and_credit": "§1.1, p. 3, the paragraph defining the natural basis and stating commutativity. No associativity, identity or nondegeneracy condition occurs in the Lean definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If one factor is bottom, all products are zero by bilinearity.",
+      "clause": "subspace-product",
+      "conclusion": "The resulting submodule computes the subspace product in the lower-power recurrence.",
+      "definitions": "Submodule.span K takes the linear span of the set of all such products.",
+      "dependencies": "Submodule.span is the sole subspace closure used here.",
+      "hypotheses": "U and W are K-subspaces and μ is the same bilinear product used throughout.",
+      "nonvacuity": "Two one-dimensional subspaces can have a nonzero product, as with the span of e₁ in the paper’s Example 3, where e₁²=e₂.",
+      "quantifiers": "A generator is any product of x ∈ U and y ∈ W.",
+      "scope_and_credit": "Unpacks the subspace product in the lower-power definition in §1.1, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree two has exactly the split (1,1). Degree zero is unreachable from either a positive split or the two powers in the guarded index test.",
+      "clause": "ordinary-lower-powers",
+      "conclusion": "The Lean recursion gives A¹=A and Aᵐ=∑ᵢ₊ⱼ₌ₘ AⁱAʲ in §1.1.",
+      "definitions": "Top represents A, and the supremum of product submodules represents their sum. Recursion uses lower degrees on both factors.",
+      "dependencies": "Uses productSpace and Mathlib subspace suprema. The natural degree provides termination.",
+      "hypotheses": "The recurrence at m≥2 uses positive degrees strictly below m. For m=1 the whole algebra is the base case.",
+      "nonvacuity": "Products of unequal degrees occur from degree three onward. The zero-product algebra has A¹=A and A²=0.",
+      "quantifiers": "For m=n+2 the index i in Fin (n+1) runs through 0,…,n. The degrees (i+1,n+1−i) enumerate all ordered positive splits of m exactly once.",
+      "scope_and_credit": "§1.1, p. 3, lower powers. The paper introduces the derived series separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the preceding power cannot be nonzero. At n≥1 and k=1 the zero product realizes index 2.",
+      "clause": "existence-and-index",
+      "conclusion": "ordinaryPower μ (k+1) = ⊥ and ordinaryPower μ k ≠ ⊥ are the source’s consecutive-power conditions after substituting index k+1.",
+      "definitions": "Module.finrank K V = n fixes dimension. IsEvolutionAlgebra imposes a natural basis, and ordinaryPower uses the subspace recurrence.",
+      "dependencies": "Uses finite-dimensional finrank, the evolution-algebra predicate and ordinaryPower.",
+      "hypotheses": "The outer guard k≥1 provides the preceding positive power. V is finite-dimensional and the product is bilinear.",
+      "nonvacuity": "The paper’s Example 3 has independent e₁,e₂ with e₁²=e₂ and e₂²=0. Its A² is nonzero and A³ is zero, realizing k=2 at n=2.",
+      "quantifiers": "Existentially binds V, its vector-space and finite-dimension instances, and the product for the given K, n and k.",
+      "scope_and_credit": "Conjecture 9, p. 29, with the index definition in §1.1, p. 3. The registration retains the stated existence problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k=1, a=0 is allowed and the bound holds exactly at n≥1. At n=0, no a can satisfy the integer bound.",
+      "clause": "power-of-two",
+      "conclusion": "The branch gives exactly k=2ᵃ with 0≤a≤n−1.",
+      "definitions": "The base is 2 and the exponent is natural. The equality to k is in ℤ.",
+      "dependencies": "Uses integer powers of base 2 and natural-to-integer coercion.",
+      "hypotheses": "k≥1 and n≥0 come from the enclosing statement. The upper bound is (a : ℤ) ≤ n−1.",
+      "nonvacuity": "At n=2, k=2, exponent 1 satisfies the branch at equality.",
+      "quantifiers": "The exponent a is existential within the first disjunct. Its natural type implements a≥0.",
+      "scope_and_credit": "The first alternative of the equivalence in Conjecture 9, §2.3, p. 29.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One-bit numbers fail the digit threshold. For k=3 the bound is attained at n=4 and fails at n=3.",
+      "clause": "binary-digit-bound",
+      "conclusion": "The conjunction is exactly the second alternative of the paper, with the same weak inequalities.",
+      "definitions": "Nat.digits 2 k.toNat enumerates the binary digits and count 1 counts their nonzero entries. Nat.log 2 k.toNat is the floor of the base-2 logarithm for positive k.",
+      "dependencies": "Uses Mathlib Nat.digits, List.count, Nat.log and coercions into ℤ.",
+      "hypotheses": "The outer integer guard k≥1 makes toNat exact. The digit threshold is at least two and the comparison on the sum is in ℤ.",
+      "nonvacuity": "The pair n=4, k=3 satisfies the branch, matching index 4 in the paper’s n=4 examples.",
+      "quantifiers": "Both conditions are tested at the same k, with s₂(k) appearing in both the digit threshold and the dimension bound.",
+      "scope_and_credit": "The second alternative of Conjecture 9, §2.3, p. 29. The reported computations are historical context.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "90e8417e04641d74b7cc8ab16a8432c84af749fe9d137073019dfa7a360c4412",
+  "repository": "lean4human/L4H-20261207-231739-C93A-KMVEvolutionAlgebraNilpotencySpectrumConjecture9",
+  "reviewer_operation": "site-review-nksUh7M-LYG6V5u-0S9gtBEa2MjIpksQTFTzvCU3TN4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the frozen manuscript and Target.lean at sourceRevision 6b2534715e1f4a6c04df6bfef1188f3331463d1d with the versioned arXiv HTML and PDF. The full original claim is “Let $\\Bbbk$ be an infinite field. An $n$-dimensional nilpotent evolution $\\Bbbk$-algebra of nilpotency index $k+1$ exists if and only if either $k=2^{a}$ with $0\\leq a\\leq n-1$, or $k$ has at least two non-zero binary digits and $\\lfloor\\log_{2}k\\rfloor+s_{2}(k)\\leq n-1$, where $s_{2}(k)$ is the number of non-zero binary digits of $k$.” Section 1.1 supplies the meaning of evolution algebra, the finite-dimensional convention and all lower powers. Its words are “A $\\Bbbk$-algebra $A$ is called an evolution algebra if it admits a basis $B=\\{e_{i}\\}_{i\\in\\Lambda}$, called a natural basis, such that $e_{i}e_{j}=0$ whenever $i\\neq j$. Evolution algebras are commutative, and in general they are neither associative nor power-associative.” and “The lower powers are $A^{1}=A$, $A^{k}=\\sum_{i+j=k}A^{i}A^{j}$, and $A$ is nilpotent of index $k$ if $A^{k}=0\\neq A^{k-1}$.” The manuscript spells out these conventions and the Lean definitions bind the same objects, parameters and recurrence. The source’s known maximum and experiments are contextual evidence with their own attribution. Conjecture 9 is the final conjecture before the references. Its status paragraph ends with “turning this into a proof of the ‘only if’ part requires controlling cancellations, which we could not do.”",
+  "source_digest": "e4a176e498802ae4c3677657112330b6673d745d493ce693a51d5e2f91860214",
+  "target_id": "proposition"
+}
