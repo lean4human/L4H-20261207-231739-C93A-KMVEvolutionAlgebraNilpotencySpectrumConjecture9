@@ -24,6 +24,30 @@
           "value": "该猜想试图用维数和指数减一的二进制展开刻画所有可实现的普通幂零指数。自然基元素的平方体现次数翻倍，普通下幂递推还包含次数不等的两个下幂相乘。所猜测的必要界因而取决于这些乘积中的消去如何影响下幂。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero forces every subspace to be zero, so the left side is false for k≥1 and both right alternatives fail against n−1=−1. At k=1 the first alternative is a=0 with n≥1, and zero multiplication on a nonzero n-dimensional space realizes index 2. Degree zero is a totalization that the guarded target and positive splits never consult.",
+        "correspondence": {
+          "conclusion": "For each permitted K, n and k, existence of an evolution algebra of ordinary nilpotency index k+1 is equivalent to the disjunction of the power-of-two test and the at-least-two-nonzero-bits test.",
+          "correspondence": "The frozen manuscript and Target.lean preserve the full equivalence and both binary tests. The natural-basis definition, the Span and iSup construction of all lower powers, and the consecutive subspace conditions preserve the original category and index.",
+          "definitions": "§1.1, p. 3. A $\\Bbbk$-algebra $A$ is called an evolution algebra if it admits a basis $B=\\{e_{i}\\}_{i\\in\\Lambda}$, called a natural basis, such that $e_{i}e_{j}=0$ whenever $i\\neq j$. Evolution algebras are commutative, and in general they are neither associative nor power-associative. “Unless stated otherwise, algebras are finite-dimensional.” The lower powers are $A^{1}=A$, $A^{k}=\\sum_{i+j=k}A^{i}A^{j}$, and $A$ is nilpotent of index $k$ if $A^{k}=0\\neq A^{k-1}$. A product of subspaces is the linear span of their pairwise products. The indexed supremum in Lean is the subspace sum.",
+          "hypotheses": "K is an arbitrary infinite field. The dimension n is a finite vector-space dimension. The binary expansion, logarithm and consecutive positive powers give k ≥ 1. The existence assertion uses bilinear multiplication and a natural basis.",
+          "reviewer": "site-review-nksUh7M-LYG6V5u-0S9gtBEa2MjIpksQTFTzvCU3TN4",
+          "scope": "The title and source locate exactly Conjecture 9 in this version. The status paragraph credits [30, 35] for the maximum, reports computations in dimensions 3–6, and expressly leaves control of cancellations in the only-if direction open. The registration records the conjecture as originally posed.",
+          "source_statement": "arXiv:2610.22248v1, §2.3, p. 29, Conjecture 9 (Spectrum of nilpotency indices). Let $\\Bbbk$ be an infinite field. An $n$-dimensional nilpotent evolution $\\Bbbk$-algebra of nilpotency index $k+1$ exists if and only if either $k=2^{a}$ with $0\\leq a\\leq n-1$, or $k$ has at least two non-zero binary digits and $\\lfloor\\log_{2}k\\rfloor+s_{2}(k)\\leq n-1$, where $s_{2}(k)$ is the number of non-zero binary digits of $k$."
+        },
+        "dependencies": "The target imports Mathlib for fields, bases, finite-dimensional modules, subspace span and supremum, and natural binary digits and logarithms. Target.lean consists of definitions and has no dependence on a TrureTuring result.",
+        "domains": "Field and Infinite give the paper’s field quantification in any characteristic. The existential algebra carrier is a finite-dimensional K-module. Integer n and k have guards making their natural conversions exact, a is natural, and both n−1 bounds are computed in ℤ. The outer equivalence fixes the common parameters of both sides.",
+        "evidence": {
+          "audit_sha256": "918706bd76e3c4708b2ccfac15eb3a8227a2310e32deaede2c860ae24767ea1e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "90e8417e04641d74b7cc8ab16a8432c84af749fe9d137073019dfa7a360c4412"
+        },
+        "nonvacuity": "Every infinite field has the one-dimensional evolution algebra with zero multiplication. Its first lower power is the nonzero whole space and the second is zero, giving n=1 and k=1. The second arithmetic branch is meaningful already at n=4, k=3, where the bound is 1+2≤3.",
+        "preparer": "site-publication-6b2534715e1f4a6c04df6bfef1188f3331463d1d",
+        "reviewer": "site-review-nksUh7M-LYG6V5u-0S9gtBEa2MjIpksQTFTzvCU3TN4",
+        "source_sha256": "e4a176e498802ae4c3677657112330b6673d745d493ce693a51d5e2f91860214",
+        "target_digest": "ba5a6d53cd200090f82eb257e6ee230e658ef4dfc353d030c36401ffc49a63fa"
+      },
       "source": {
         "authors": [
           "Ivan Kaygorodov",
@@ -36,7 +60,7 @@
         "revision": "6b2534715e1f4a6c04df6bfef1188f3331463d1d",
         "sha256": "e4a176e498802ae4c3677657112330b6673d745d493ce693a51d5e2f91860214"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ba5a6d53cd200090f82eb257e6ee230e658ef4dfc353d030c36401ffc49a63fa"
     }
   }
