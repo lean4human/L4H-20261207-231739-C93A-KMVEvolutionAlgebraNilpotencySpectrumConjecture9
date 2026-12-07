@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-231739-C93A-KMVEvolutionAlgebraNilpotencySpectrumConjecture9",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every infinite field $K$ and integers $n\\ge 0$ and $k\\ge 1$, there exists an $n$-dimensional nilpotent evolution $K$-algebra of ordinary nilpotency index $k+1$ if and only if at least one of the following holds.\n\n1. There is an integer $a$ with $0\\le a\\le n-1$ and $k=2^a$.\n2. The binary expansion of $k$ has at least two nonzero digits and $\\lfloor\\log_2 k\\rfloor+s_2(k)\\le n-1$, where $s_2(k)$ counts the nonzero binary digits of $k$.\n\nAn evolution $K$-algebra is a $K$-vector space with a $K$-bilinear product and a natural basis $(e_i)$ satisfying $e_i e_j=0$ for distinct indices. This condition makes the product commutative. The ordinary lower powers are\n$$\nA^1=A,\\qquad A^m=\\sum_{i=1}^{m-1} A^i A^{m-i}\\quad(m\\ge 2),\n$$\nwhere $UV$ is the $K$-linear span of all $uv$ with $u\\in U$ and $v\\in V$. The sum is a sum of subspaces over all positive splits of $m$. Ordinary nilpotency index $k+1$ means $A^{k+1}=\\{0\\}$ and $A^k\\ne\\{0\\}$. The bound $n-1$ is computed in the integers, including at $n=0$.",
+          "title": "Kaygorodov, Martín González and Viruel’s Conjecture 9 on the Spectrum of Nilpotency Indices of Evolution Algebras",
+          "value": "The conjecture would characterize all attainable ordinary nilpotency indices from the dimension and the binary expansion of one less than the index. Natural squares double the degree of a product, while the lower-power recurrence includes products of unequal degrees as well. The proposed necessity bound therefore depends on how cancellations affect those products."
+        },
+        "zh": {
+          "statement": "对每个无限域 $K$ 及满足 $n\\ge 0$、$k\\ge 1$ 的整数 $n,k$，存在一个 $n$ 维幂零演化 $K$-代数，其普通幂零指数为 $k+1$，当且仅当下列两个条件至少成立一个。\n\n1. 存在整数 $a$ 满足 $0\\le a\\le n-1$ 且 $k=2^a$。\n2. $k$ 的二进制展开至少有两个非零数位，且 $\\lfloor\\log_2 k\\rfloor+s_2(k)\\le n-1$，其中 $s_2(k)$ 是 $k$ 的二进制展开中非零数位的个数。\n\n演化 $K$-代数是配有 $K$-双线性乘法的 $K$-向量空间，且具有一组自然基 $(e_i)$，使得不同指标的基向量满足 $e_i e_j=0$。该条件蕴含乘法交换。普通下幂定义为\n$$\nA^1=A,\\qquad A^m=\\sum_{i=1}^{m-1} A^i A^{m-i}\\quad(m\\ge 2),\n$$\n其中 $UV$ 是所有 $uv$（$u\\in U$，$v\\in V$）的 $K$-线性张成。上述子空间和遍历 $m$ 的所有正整数拆分。普通幂零指数为 $k+1$ 意味着 $A^{k+1}=\\{0\\}$ 且 $A^k\\ne\\{0\\}$。界 $n-1$ 在整数中计算，包含 $n=0$ 的情形。",
+          "title": "Kaygorodov、Martín González 与 Viruel 关于演化代数幂零指数谱的猜想 9",
+          "value": "该猜想试图用维数和指数减一的二进制展开刻画所有可实现的普通幂零指数。自然基元素的平方体现次数翻倍，普通下幂递推还包含次数不等的两个下幂相乘。所猜测的必要界因而取决于这些乘积中的消去如何影响下幂。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivan Kaygorodov",
+          "Cándido Martín González",
+          "Antonio Viruel"
+        ],
+        "locator": "arXiv:2610.22248v1, §2.3, p. 29, Conjecture 9 (Spectrum of nilpotency indices), with the natural basis and lower-power definitions in §1.1, p. 3.",
+        "path": "README.md",
+        "prior_credit": "The survey credits its references [30] (Camacho, Gómez, Omirov and Turdibaev) and [35] (Casas, Ladra, Omirov and Rozikov) for the maximum nilpotency index. The survey authors propose the full spectrum and report their computations in dimensions 3–6.",
+        "revision": "6b2534715e1f4a6c04df6bfef1188f3331463d1d",
+        "sha256": "e4a176e498802ae4c3677657112330b6673d745d493ce693a51d5e2f91860214"
+      },
+      "state": "preparing",
+      "target_digest": "ba5a6d53cd200090f82eb257e6ee230e658ef4dfc353d030c36401ffc49a63fa"
+    }
+  }
 }
